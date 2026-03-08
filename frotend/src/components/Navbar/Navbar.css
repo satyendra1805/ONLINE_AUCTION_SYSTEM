@@ -1,0 +1,69 @@
+.app-navbar {
+  min-height: 70px;
+  background: linear-gradient(to right, #0b1c2d, #102c45);
+  z-index: 1000;
+}
+
+.app-navbar__brand {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.app-navbar__brand:hover {
+  color: #f39c12;
+}
+
+.app-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 700;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link.active {
+  color: #f39c12;
+}
+
+.nav-avatar-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-left: 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-avatar-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.nav-avatar-fallback {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #0b1c2d;
+  background: #f39c12;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+}
+
+
+@media (max-width: 991.98px) {
+  .app-navbar .navbar-collapse {
+    padding-top: 10px;
+  }
+}

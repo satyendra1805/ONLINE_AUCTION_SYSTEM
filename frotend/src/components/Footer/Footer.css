@@ -1,0 +1,51 @@
+.app-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(0, 0, 0, 0.7);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.app-footer__inner {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.app-footer__links {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.app-footer__link {
+  color: #f39c12;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  border: 1px solid rgba(243, 156, 18, 0.35);
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.app-footer__link:hover {
+  background: rgba(243, 156, 18, 0.12);
+}
+
+.app-footer__brand {
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.app-footer__copy {
+  opacity: 0.85;
+  font-size: 13px;
+}

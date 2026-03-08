@@ -1,0 +1,7 @@
+spring.application.name=transaction-service
+spring.data.mongodb.uri=${TRANSACTION_MONGODB_URI:${SPRING_DATA_MONGODB_URI:}}
+spring.data.mongodb.auto-index-creation=true
+server.port=8084
+eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+# Provide JWT secret via environment variable JWT_SECRET
+jwt.secret=${JWT_SECRET:}

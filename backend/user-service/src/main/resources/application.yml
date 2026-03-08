@@ -1,0 +1,10 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: user-service
+
+jwt:
+  # Provide JWT secret via environment variable JWT_SECRET
+  secret: ${JWT_SECRET:}

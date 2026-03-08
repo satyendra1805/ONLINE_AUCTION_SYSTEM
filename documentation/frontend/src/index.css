@@ -1,0 +1,191 @@
+/* Plain CSS for Online Auction Application */
+
+:root{
+  --bg-dark: #1f2326;
+  --panel: #24282b;
+  --muted: #9aa3a8;
+  --accent: #06b3ae;
+  --text: #e6eef0;
+}
+
+*{ box-sizing: border-box; }
+html, body, #root { height: 100%; }
+
+body{
+  margin:0;
+  font-family: Inter, system-ui, sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg,#17181a 0%, #23282b 100%);
+}
+
+/* animated gradient */
+.bg-animated{
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(120deg,
+    rgba(6,179,174,0.06),
+    rgba(10,140,170,0.04),
+    rgba(27,30,34,0.05));
+  animation: shift 18s ease-in-out infinite;
+}
+@keyframes shift{
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6%); }
+  100% { transform: translateY(0); }
+}
+
+/* grain noise */
+.noise{
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg ... %3C/svg%3E");
+}
+
+/* HEADER */
+.header{
+  width:100%;
+  background:#1f2225;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.header-inner{
+  max-width:1200px;
+  margin:auto;
+  padding:16px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  width:40px; height:40px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--accent);
+  color:black;
+  font-weight:700;
+}
+.brand{
+  display:flex; align-items:center; gap:12px;
+}
+.brand-title{
+  color:white;
+  font-weight:700;
+  font-size:18px;
+}
+.nav-links a{
+  margin-left:20px;
+  color:#cbd5d9;
+  cursor:pointer;
+}
+
+/* LAYOUT */
+.layout{ display:flex; }
+.sidebar-wrap{
+  width:280px;
+  background:#1d2023;
+  border-right:1px solid rgba(255,255,255,0.08);
+  padding:20px;
+}
+.main-content{
+  flex:1;
+  padding:30px;
+  max-width:900px;
+  margin:auto;
+}
+
+/* SIDEBAR */
+.sidebar-title{
+  font-weight:700;
+  margin-left:10px;
+}
+.sidebar-header{
+  display:flex; gap:10px;
+  align-items:center;
+  margin-bottom:20px;
+}
+.side-section{ margin-bottom:28px; }
+.side-title{
+  font-size:12px;
+  color:#9fb0b6;
+  font-weight:600;
+}
+.side-item{
+  margin-top:8px;
+  color:#d0d8db;
+  cursor:pointer;
+}
+
+/* CONTENT */
+.page-h1{
+  font-size:32px;
+  font-weight:800;
+}
+.page-h2{
+  font-size:28px;
+  font-weight:800;
+  margin-bottom:16px;
+}
+.section-h{
+  margin-top:20px;
+  font-size:20px;
+  font-weight:700;
+}
+.rule{
+  height:1px;
+  background:rgba(255,255,255,0.1);
+  margin:15px 0;
+}
+
+/* FEATURES */
+.features{
+  margin-left:20px;
+  list-style:disc;
+}
+
+/* TOC CARD */
+.toc-card{
+  width:260px;
+  margin-left:24px;
+  position:sticky;
+  top:20px;
+}
+.toc-title{
+  background:var(--accent);
+  padding:12px;
+  color:white;
+  font-weight:700;
+}
+.toc-body{
+  background:#262b2f;
+  padding:10px;
+  border:1px solid rgba(255,255,255,0.1);
+}
+.toc-list li{
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+/* PAGINATION */
+.pagination-row{
+  margin-top:25px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.pagination-btn{
+  padding:25px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:8px;
+  cursor:pointer;
+  font-size:18px;
+  font-weight:700;
+}
+.next-btn{
+  text-align:right;
+  color:#2bb7ae;
+}

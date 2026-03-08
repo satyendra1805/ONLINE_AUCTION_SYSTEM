@@ -1,0 +1,16 @@
+@import "../UserLogin/UserLogin.css";
+
+.form-error {
+	color: #c0392b;
+	font-weight: 700;
+	margin-bottom: 12px;
+	text-align: center;
+}
+
+.field-error {
+	margin-top: -10px;
+	margin-bottom: 12px;
+	color: #c0392b;
+	font-size: 13px;
+	font-weight: 600;
+}

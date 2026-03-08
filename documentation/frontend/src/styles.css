@@ -1,0 +1,250 @@
+/* =============================
+   src/styles.css
+   Global theme variables (light + dark), UI tokens, and polished styles
+   ============================= */
+
+/* -----------------------
+   THEME VARIABLES (light + dark)
+   Put this at the very top of src/styles.css
+   ----------------------- */
+:root{
+  /* light theme (default) */
+  --bg: #f5f7fa;
+  --card-bg: #ffffff;
+  --text: #0f1720;
+  --muted: #6b7280;
+  --primary: #0A73E6;
+  --primary-600: #065fc2;
+  --border: #e6eaef;
+  --radius: 12px;
+  --shadow: 0 8px 28px rgba(15,23,42,0.06);
+  --shadow-soft: 0 4px 14px rgba(12,16,20,0.04);
+  --glass: rgba(255,255,255,0.6);
+  --max-w: 1180px;
+}
+
+/* Dark theme overrides - toggled by setting data-theme="dark" on <html> */
+[data-theme="dark"]{
+  --bg: #0f1720;
+  --card-bg: #111827;
+  --text: #e6eef6;
+  --muted: #94a3b8;
+  --primary: #06b6d4;
+  --primary-600: #0891b2;
+  --border: #22303a;
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(0,0,0,0.6);
+  --shadow-soft: 0 6px 18px rgba(0,0,0,0.45);
+  --glass: rgba(17,24,39,0.6);
+}
+
+/* subtle transition for pleasant theme change */
+* { transition: color .18s ease, background-color .18s ease, border-color .18s ease; }
+html,body,#root { height:100%; }
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+}
+
+/* Container helper */
+.container{ max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+
+/* -----------------------
+   Header / nav
+   ----------------------- */
+.header{
+  width:100%;
+  background: var(--card-bg);
+  border-bottom:1px solid var(--border);
+  position: sticky;
+  top:0;
+  z-index:60;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.header-inner {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  justify-content:space-between;
+  padding:12px 20px;
+}
+.brand { display:flex; gap:12px; align-items:center; }
+.logo {
+  width:46px; height:46px; display:flex; align-items:center; justify-content:center;
+  background: linear-gradient(180deg,var(--primary),var(--primary-600));
+  color:white; font-weight:800; border-radius:10px; font-size:18px;
+  box-shadow: var(--shadow-soft);
+}
+.brand-title { font-weight:800; font-size:16px; color:var(--text); }
+.header-right { display:flex; align-items:center; gap:12px; }
+
+/* Nav links */
+.nav-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight:600;
+  padding: 8px 10px;
+  border-radius:8px;
+}
+.nav-link:hover { color:var(--primary); background: transparent; }
+
+/* Put toggle to far right */
+.header-spacer { margin-left: 8px; }
+
+/* Theme toggle small adjustments */
+.theme-btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight:700;
+  color:var(--text);
+}
+
+/* -----------------------
+   Hero / landing helpers
+   ----------------------- */
+.page-h1 { font-size:44px; font-weight:800; margin: 18px 0; color:var(--text); }
+.section-h { font-size:20px; font-weight:700; color:var(--text); margin:0 0 8px; }
+
+/* Buttons */
+.btn {
+  background: linear-gradient(180deg,var(--primary),var(--primary-600));
+  color: white; border: none; padding: 10px 16px; border-radius: 10px; font-weight:700; cursor: pointer;
+}
+.btn.outline { background: transparent; color: var(--text); border:1px solid var(--border); }
+
+/* -----------------------
+   Card styles (info-boxs, quick summary, etc.)
+   ----------------------- */
+.info-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+  color: var(--text);
+}
+
+/* nice horizontal rule */
+.rule { height:1px; background:var(--border); margin:14px 0; border-radius:2px; }
+
+/* quick summary style (right side) */
+.summary-card { padding:18px; border-radius:12px; background:var(--card-bg); border:1px solid var(--border); box-shadow:var(--shadow-soft);}
+
+/* -----------------------
+   Docs layout (sidebar + main + right aside)
+   ----------------------- */
+.docs-layout { display:flex; gap:28px; align-items:flex-start; padding:28px 20px; }
+.docs-aside-left { width:280px; flex-shrink:0; }
+.docs-main { flex:1; min-width:0; }
+.docs-aside-right { width:280px; flex-shrink:0; }
+
+/* Sidebar look */
+.sidebar { padding:16px; border-radius:12px; box-shadow:var(--shadow-soft); border:1px solid var(--border); background:var(--card-bg); }
+.sidebar-header { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.sidebar-title { font-weight:800; color:var(--text); }
+
+/* Side lists */
+.side-title { font-size:12px; color:var(--muted); font-weight:700; margin-bottom:8px; }
+.side-list { list-style:none; padding:0; margin:0; }
+.side-item { padding:10px 8px; border-radius:8px; color:var(--text); font-weight:600; }
+.side-item a { color:var(--muted); text-decoration:none; display:block; }
+.side-item a:hover { color:var(--primary); }
+
+/* TOC right */
+.toc-inner { border-radius:12px; overflow:hidden; }
+
+/* -----------------------
+   About page centering helper
+   ----------------------- */
+.about-container { max-width:880px; margin-left:auto; margin-right:auto; padding: 10px 12px 36px 12px; }
+
+/* -----------------------
+   Team table
+   ----------------------- */
+.team-table { width:100%; border-collapse:collapse; margin-top:8px; font-size:14px; }
+.team-table thead th {
+  text-align:left; padding:10px 12px; font-weight:700; background: rgba(0,0,0,0.02); color:var(--text);
+}
+.team-table tbody td { padding:10px 12px; border-bottom:1px solid var(--border); color:var(--text); }
+.team-table tbody tr:hover { background: rgba(0,0,0,0.02); }
+
+/* -----------------------
+   Cards (landing)
+   ----------------------- */
+.cards-wrapper { display:flex; gap:22px; justify-content:center; margin-top:32px; }
+.card { width:320px; border-radius:12px; background:var(--card-bg); padding:18px; box-shadow:var(--shadow-soft); border:1px solid var(--border); }
+.card img { width:100%; border-radius:8px; }
+
+/* -----------------------
+   Responsive
+   ----------------------- */
+@media (max-width: 1024px) {
+  .docs-layout { padding:18px 12px; gap:16px; }
+  .docs-aside-left, .docs-aside-right { display:none; }
+  .container { padding:0 14px; }
+}
+
+@media (max-width: 640px) {
+  .page-h1 { font-size:28px; }
+  .card { width:100%; }
+  .about-container { padding: 12px; }
+}
+/* ---------- Home / cards image sizing & accordion ---------- */
+
+/* big image container shown when open: uniform size */
+.card-image-wrap {
+  width: 100%;
+  height: 320px;          /* fixed display height for all images */
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+/* image itself covers the area consistently */
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* IMPORTANT: keeps aspect ratio and crops */
+  display: block;
+}
+
+/* small header thumbnail sizing (keeps small images consistent) */
+.card-thumb {
+  width: 56px;
+  height: 40px;
+  object-fit: cover;
+}
+
+/* animation for panel open/close (max-height used in JS) */
+.info-box > div[role="region"] {
+  transition: max-height 300ms ease;
+}
+
+/* make sure the Read More button stays consistent */
+.btn.outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+/* small responsive tweak: smaller image height on narrow screens */
+@media (max-width: 720px) {
+  .card-image-wrap { height: 200px; }
+  .card-thumb { width: 48px; height: 36px; }
+}
+a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+}

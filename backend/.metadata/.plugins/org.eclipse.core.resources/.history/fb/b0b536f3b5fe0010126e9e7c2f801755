@@ -1,0 +1,27 @@
+package com.oas.auctionservice.service;
+
+import com.oas.auctionservice.model.Auction;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+import java.util.List;
+
+public interface AuctionService {
+
+    Auction createAuction(Auction auction);
+
+    Auction getAuctionById(String auctionId);
+
+    List<Auction> getAllAuctions();
+
+    Auction updateAuction(String auctionId, Auction auction);
+
+    void closeAuction(String auctionId);
+
+    // New methods
+    Auction setVisibility(String auctionId, boolean isPublic, String actorEmail, List<String> actorRoles);
+
+    Page<Auction> getPublicAuctions(Pageable pageable);
+
+    Auction getPublicAuctionById(String auctionId);
+}
